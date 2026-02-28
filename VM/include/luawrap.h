@@ -164,3 +164,11 @@ LUA_API void* luaLW_checkudata(lua_State* L, int ud, const char* tname);
 
 // luaL_sandbox is not wrapped (should not fail in practical conditions)
 // luaL_sandboxthread is not wrapped (should not fail in practical conditions)
+
+//
+// BEGIN EXTENSION HELPERS
+//
+
+// Implemented in lwrap.cpp, this allows Java interrupt handlers to preempt running Lua code (either by yielding or erroring)
+// by setting a preempt() function and using this as the interrupt handler.
+LUA_API void luaW_interrupt_preempt_handler(lua_State* L, int gc);

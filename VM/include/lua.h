@@ -452,6 +452,11 @@ struct lua_Callbacks
     void* userdata; // arbitrary userdata pointer that is never overwritten by Luau
 
     void (*interrupt)(lua_State* L, int gc);  // gets called at safepoints (loop back edges, call/ret, gc) if set
+    // luau-java-begin: This allows Java interrupt handlers to preempt running Lua code (either by yielding or erroring)
+    // when used in conjunction with luaW_interrupt_preempt_handler() (defined in luawrap.h) as the interrupt handler.
+    int (*preempt)(lua_State* L, int gc);
+    // luau-java-end
+
     void (*panic)(lua_State* L, int errcode); // gets called when an unprotected error is raised (if longjmp is used)
 
     void (*userthread)(lua_State* LP, lua_State* L); // gets called when L is created (LP == parent) or destroyed (LP == NULL)

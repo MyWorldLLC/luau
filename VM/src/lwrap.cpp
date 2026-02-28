@@ -408,3 +408,15 @@ LUA_API void* luaLW_checkudata(lua_State* L, int ud, const char* tname) {
     luaD_exit(L, &jb);
     return ret;
 }
+
+LUA_API void luaW_interrupt_preempt_handler(lua_State* L, int gc) {
+    lua_Callbacks* callbacks = lua_callbacks(L);
+    if(callbacks && callbacks->preempt){
+        int result = callbacks->preempt(L, gc);
+        if(result == -1){
+            lua_yield(L, 0);
+        }else if(result == -2){
+            luaL_error(L, "preempted");
+        }
+    }
+}
