@@ -1,6 +1,7 @@
 #include <csetjmp>
 #include <cstdio>
 
+#include "ldo.h"
 #include "luawrap.h"
 #include "lualib.h"
 #include "lstate.h"
@@ -415,8 +416,8 @@ LUA_API void luaW_interrupt_preempt_handler(lua_State* L, int gc) {
         int result = callbacks->preempt(L, gc);
         if(result == -1){
             lua_yield(L, 0);
-        }else if(result == -2){
-            luaL_error(L, "preempted");
+        }else if (result < -100){
+            luaD_throw(L, -(result + 100));
         }
     }
 }
